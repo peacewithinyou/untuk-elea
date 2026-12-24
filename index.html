@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Elea Luscha</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;1,6..96,500&family=EB+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#fbf5e6; --cream:#efe2c4; --wine:#5c1421; --ink:#2a1712; --gold:#a57c2c;
+  --display:"Bodoni Moda",Didot,Georgia,serif;
+  --body:"EB Garamond",Garamond,Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;display:flex;padding:clamp(12px,4vw,48px);
+  background:radial-gradient(circle at 50% 30%,#7a2030,#3b0b14 75%);
+  color:var(--ink);font-family:var(--body);font-size:1.15rem;
+}
+main{
+  position:relative;width:100%;max-width:720px;margin:auto;text-align:center;
+  background:var(--ivory);padding:clamp(48px,8vw,80px) clamp(22px,6vw,64px);
+  border:2px solid var(--gold);
+  box-shadow:inset 0 0 0 8px var(--ivory),inset 0 0 0 11px var(--wine),inset 0 0 0 15px var(--ivory),inset 0 0 0 16px var(--gold),0 30px 70px rgba(20,0,5,.55);
+}
+h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(2.3rem,8vw,4.2rem);line-height:1.08;text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+button{font:600 1.08rem var(--body);cursor:pointer;color:var(--wine);background:transparent;border:1.5px solid var(--wine);padding:12px 24px;transition:background .3s,color .3s}
+button:hover,button[aria-expanded="true"],button[aria-current="true"]{background:var(--wine);color:var(--ivory)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.panel{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .6s ease,opacity .5s ease,visibility .6s}
+.panel.open{grid-template-rows:1fr;opacity:1;visibility:visible}
+.panel>div{overflow:hidden;min-height:0}
+.content{padding:44px 4px 4px}
+
+.letter{max-width:32em;margin:auto;text-align:left;line-height:1.75}
+.letter p+p{margin-top:1.3em}
+.letter .greet{font:italic 500 clamp(1.45rem,5vw,1.9rem)/1.35 var(--display);color:var(--wine)}
+.letter .sign{text-align:right}
+.letter .sign span{display:block;font:italic 500 1.6rem var(--display);color:var(--wine)}
+
+/* Album */
+.page{
+  background:var(--cream);border:1px solid var(--gold);padding:34px clamp(14px,4vw,36px) 28px;
+  box-shadow:inset 14px 0 18px -14px rgba(60,20,10,.45),6px 6px 0 var(--wine);
+  min-height:460px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.page.turn{animation:turn .5s ease}
+@keyframes turn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.mount{position:relative;display:inline-block;max-width:100%;background:#fffdf7;padding:12px;transform:rotate(-1.6deg);box-shadow:0 10px 22px rgba(50,20,10,.28)}
+.mount img{display:block;max-width:100%;max-height:52vh;width:auto;height:auto}
+.mount i{position:absolute;width:30px;height:30px;background:var(--wine)}
+.mount i:nth-of-type(1){top:-5px;left:-5px;clip-path:polygon(0 0,100% 0,0 100%)}
+.mount i:nth-of-type(2){bottom:-5px;right:-5px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.mount.cut{background:none;box-shadow:none;padding:0;transform:none}
+.mount.cut img{filter:drop-shadow(0 12px 14px rgba(70,35,15,.35))}
+.mount.cut i{display:none}
+.info{width:100%;display:flex;gap:18px;align-items:center;text-align:left;margin-top:30px;border-top:3px double var(--gold);padding-top:18px}
+.num{font:italic 500 3.6rem/1 var(--display);color:var(--gold)}
+.info h2{font:700 clamp(1.4rem,5vw,2rem)/1.2 var(--display);color:var(--wine)}
+.info p{font-style:italic;margin-top:4px;line-height:1.4}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:26px}
+.controls button{padding:8px 16px}
+.dots{display:flex;gap:6px}
+.dots button{width:40px;height:40px;padding:0;border-radius:50%}
+
+/* White lily */
+.stage{
+  position:relative;overflow:hidden;display:flex;justify-content:center;align-items:flex-end;
+  padding:36px 20px 28px;border:1px solid var(--gold);
+  background:radial-gradient(ellipse at 50% 40%,#fffef9 0%,#f1e6cd 55%,#d9c6a2 100%);
+}
+.glow{position:absolute;inset:5% 10%;background:radial-gradient(closest-side,rgba(255,255,255,.95),transparent);animation:glow 5s ease-in-out infinite}
+.bouquet{position:relative;max-width:88%;transform-origin:50% 95%;animation:sway 5.5s ease-in-out infinite}
+.bouquet img{display:block;max-width:100%;max-height:62vh;width:auto;height:auto;filter:drop-shadow(0 14px 18px rgba(70,45,15,.3))}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%);transform:translateX(-100%);animation:shine 7s ease-in-out infinite}
+.lily-note{margin-top:24px;font:italic 500 clamp(1.3rem,4.8vw,1.75rem)/1.4 var(--display);color:var(--wine);text-wrap:balance}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes shine{0%,20%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+
+@media(max-width:480px){
+  nav{flex-direction:column}
+  .page{min-height:400px}
+  .num{font-size:2.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .panel{transition:none}
+  .page.turn{animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>For Elea Luscha</h1>
+
+  <nav>
+    <button type="button" data-panel="card" aria-expanded="false" aria-controls="card">Open Card</button>
+    <button type="button" data-panel="favorites" aria-expanded="false" aria-controls="favorites">Elea's Favorites</button>
+    <button type="button" data-panel="lily" aria-expanded="false" aria-controls="lily">White Lily</button>
+  </nav>
+
+  <section class="panel" id="card"><div><div class="content letter">
+    <p class="greet">Merry Christmas &amp; Happy New Year, Elea Luscha.</p>
+    <p>Wishing you a year ahead where you become everything you hope to be, stay happy, and stay surrounded by good people. Sorry if I’ve ever slipped up with my words. Hope you like this little gift, love you.</p>
+    <p class="sign">With love,<span>Baaren Hughes</span></p>
+  </div></div></section>
+
+  <section class="panel" id="favorites"><div><div class="content">
+    <div class="page" id="page" aria-live="polite">
+      <figure class="mount cut" id="mount"><img id="photo" src="jeruk.png" alt="Orange"><i></i><i></i></figure>
+      <div class="info">
+        <span class="num" id="num">1</span>
+        <div><h2 id="name">Orange</h2><p id="caption">Elea's fav fruit</p></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" id="prev">Prev</button>
+      <div class="dots" id="dots"></div>
+      <button type="button" id="next">Next</button>
+    </div>
+  </div></div></section>
+
+  <section class="panel" id="lily"><div><div class="content">
+    <div class="stage">
+      <div class="glow"></div>
+      <div class="bouquet"><img src="lily.png" alt="White lily bouquet"></div>
+    </div>
+    <p class="lily-note">A little bouquet for you, one that won’t ever wilt.</p>
+  </div></div></section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const navButtons = document.querySelectorAll("nav button");
+navButtons.forEach(button => button.addEventListener("click", () => {
+  const opening = button.getAttribute("aria-expanded") !== "true";
+  navButtons.forEach(b => {
+    const active = b === button && opening;
+    b.setAttribute("aria-expanded", active);
+    $(b.dataset.panel).classList.toggle("open", active);
+    if (b.dataset.panel === "card") b.textContent = active ? "Close Card" : "Open Card";
+  });
+}));
+
+const items = [
+  { name: "Orange", caption: "Elea's fav fruit", src: "jeruk.png" },
+  { name: "Silvermist & Rosetta", caption: "Elea's fav fairies", src: "fairies.png" },
+  { name: "Bakso", caption: "When can we eat this together?", src: "bakso.png" },
+  { name: "Baaren Hughes", caption: "Hope I'm on Elea's fav list too wkwkw", src: "baaren.jpeg" }
+];
+let current = 0;
+
+const dots = items.map((item, i) => {
+  new Image().src = item.src;
+  const dot = document.createElement("button");
+  dot.type = "button";
+  dot.textContent = i + 1;
+  dot.addEventListener("click", () => show(i));
+  $("dots").appendChild(dot);
+  return dot;
+});
+
+function show(index) {
+  current = (index + items.length) % items.length;
+  const item = items[current];
+  $("photo").src = item.src;
+  $("photo").alt = item.name;
+  $("mount").classList.toggle("cut", item.src.endsWith(".png"));
+  $("name").textContent = item.name;
+  $("caption").textContent = item.caption;
+  $("num").textContent = current + 1;
+  dots.forEach((d, i) => d.setAttribute("aria-current", i === current));
+  const page = $("page");
+  page.classList.remove("turn");
+  void page.offsetWidth;
+  page.classList.add("turn");
+}
+
+$("prev").addEventListener("click", () => show(current - 1));
+$("next").addEventListener("click", () => show(current + 1));
+document.addEventListener("keydown", e => {
+  if (!$("favorites").classList.contains("open")) return;
+  if (e.key === "ArrowLeft") show(current - 1);
+  if (e.key === "ArrowRight") show(current + 1);
+});
+show(0);
+</script>
+</body>
+</html>
